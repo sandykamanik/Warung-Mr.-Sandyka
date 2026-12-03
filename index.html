@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Mr. Sandyka - Ayam Goreng Rempah & Sambal Dadak</title>
+    
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#D92B2B',
+                            redDark: '#B31E1E',
+                            gold: '#F59E0B',
+                            goldLight: '#FEF3C7',
+                            cream: '#FFFBEB',
+                            creamDark: '#FEF3C7',
+                            brown: '#291D18',
+                            brownMuted: '#5C4940'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fraunces"', 'serif'],
+                    },
+                    boxShadow: {
+                        'warm': '0 10px 30px -5px rgba(217, 43, 43, 0.12)',
+                        'card': '0 12px 24px -8px rgba(41, 29, 24, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Smooth Transitions */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFBEB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F59E0B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D92B2B;
+        }
+
+        /* Floating Animation for Hero Visual */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Toast Notification Transition */
+        .toast-enter {
+            transform: translateY(100%) scale(0.95);
+            opacity: 0;
+        }
+        .toast-active {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        /* Pattern Background subtle */
+        .bg-spice-pattern {
+            background-image: radial-gradient(#F59E0B 0.75px, transparent 0.75px), radial-gradient(#D92B2B 0.75px, #FFFBEB 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-brown font-sans antialiased selection:bg-brand-red selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. NAVBAR RESPONSIF ==================== -->
+    <header id="navbar" class="sticky top-0 z-40 w-full bg-brand-cream/90 backdrop-blur-md border-b border-amber-200/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-red to-amber-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom SVG Chicken Drumstick Icon -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15.5 2C12.46 2 10 4.46 10 7.5c0 1.25.42 2.41 1.13 3.34L4.7 17.27c-.56.56-.56 1.47 0 2.03.28.28.65.42 1.02.42.37 0 .74-.14 1.02-.42l6.43-6.43c.93.71 2.09 1.13 3.33 1.13 3.04 0 5.5-2.46 5.5-5.5S18.54 2 15.5 2zm-10.35 16.5c-.28.28-.72.28-1 0-.28-.28-.28-.72 0-1l1.2-1.2 1 1-1.2 1.2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-brand-brown block leading-none">
+                            Warung <span class="text-brand-red">Mr. Sandyka</span>
+                        </span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-amber-700">Ayam Goreng Rempah</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-brand-brown">
+                    <a href="#beranda" class="hover:text-brand-red transition-colors py-2">Beranda</a>
+                    <a href="#menu" class="hover:text-brand-red transition-colors py-2">Menu Favorit</a>
+                    <a href="#menu" onclick="filterMenu('paket')" class="hover:text-brand-red transition-colors py-2 flex items-center gap-1.5">
+                        Paket Hemat
+                        <span class="bg-brand-red text-white text-[10px] px-2 py-0.5 rounded-full font-bold animate-pulse">Hemat</span>
+                    </a>
+                    <a href="#lokasi" class="hover:text-brand-red transition-colors py-2">Lokasi & Jam Buka</a>
+                </nav>
+
+                <!-- Action Buttons: Cart & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <!-- Cart Button -->
+                    <button onclick="toggleCart(true)" aria-label="Buka Keranjang Belanja" class="relative flex items-center gap-2.5 bg-brand-red hover:bg-brand-redDark text-white px-4 py-2.5 rounded-2xl font-bold text-sm shadow-warm transition-all active:scale-95 cursor-pointer">
+                        <i class="fa-solid fa-basket-shopping text-base"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge" class="bg-brand-gold text-brand-brown font-extrabold text-xs w-6 h-6 rounded-full flex items-center justify-center shadow-sm transition-transform">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu Navigasi" class="md:hidden p-2.5 rounded-xl bg-amber-100/80 text-brand-brown hover:bg-amber-200 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-cream border-b border-amber-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-amber-100 text-brand-brown">Beranda</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-amber-100 text-brand-brown">Menu Favorit</a>
+            <a href="#menu" onclick="filterMenu('paket'); toggleMobileMenu();" class="block px-4 py-3 rounded-xl font-semibold hover:bg-amber-100 text-brand-red">Paket Hemat 🔥</a>
+            <a href="#lokasi" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-amber-100 text-brand-brown">Lokasi & Jam Buka</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-brand-gold/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-brand-red/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 font-bold text-xs sm:text-sm shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-red animate-ping"></span>
+                        <span>Digoreng Dadakan • Selalu Hangat & Renyah</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-brand-brown leading-[1.15] tracking-tight">
+                        Renyahnya Bikin Nagih, <span class="text-brand-red underline decoration-brand-gold decoration-4 underline-offset-4">Bumbunya Meresap</span> Sampai ke Tulang!
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-brownMuted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Nikmati kelezatan ayam ungkep rempah nusantara pilihan <strong>Warung Mr. Sandyka</strong> yang digoreng garing keemasan, lengkap dengan taburan lengkuas gurih dan <strong>sambal korek bawang segar</strong> yang pedasnya nampol!
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-red hover:bg-brand-redDark text-white font-bold text-base shadow-warm hover:shadow-xl transition-all flex items-center justify-center gap-3 active:scale-95">
+                            <i class="fa-solid fa-fire-flame-curved text-brand-gold"></i>
+                            <span>Pesan Sekarang</span>
+                        </a>
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-amber-50 text-brand-brown border-2 border-amber-200 font-bold text-base transition-all flex items-center justify-center gap-2">
+                            <span>Lihat Daftar Menu</span>
+                            <i class="fa-solid fa-arrow-down text-brand-red text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Social Proof / Quick Stats -->
+                    <div class="pt-6 border-t border-amber-200/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-red">4.9<span class="text-brand-gold text-xl">★</span></p>
+                            <p class="text-xs sm:text-sm font-medium text-brand-brownMuted">Rating Pelanggan</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-brown">15+</p>
+                            <p class="text-xs sm:text-sm font-medium text-brand-brownMuted">Rempah Pilihan</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-brown">100%</p>
+                            <p class="text-xs sm:text-sm font-medium text-brand-brownMuted">Halal & Segar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual: Custom Illustrated Platter & Floating Badges (Zero Broken Image Guarantee) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square flex items-center justify-center">
+                        <!-- Glowing Warm Aura -->
+                        <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-brand-red via-brand-gold to-amber-300 opacity-25 blur-2xl"></div>
+                        
+                        <!-- Main Illustrated Platter Card -->
+                        <div class="relative w-full h-full rounded-[2.5rem] bg-gradient-to-br from-amber-500 via-brand-gold to-amber-600 p-1.5 shadow-2xl animate-float">
+                            <div class="w-full h-full rounded-[2.2rem] bg-brand-brown relative overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+                                <!-- Decorative Radial Lines -->
+                                <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 400 400" fill="none">
+                                    <circle cx="200" cy="200" r="160" stroke="#F59E0B" stroke-width="2" stroke-dasharray="8 8"/>
+                                    <circle cx="200" cy="200" r="120" stroke="#FFFBEB" stroke-width="1.5"/>
+                                </svg>
+
+                                <!-- Custom High-Detail SVG Illustration: Golden Fried Chicken Platter with Sambal & Basil -->
+                                <svg class="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-2xl relative z-10" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Woven Bamboo Plate (Piring Rotan) -->
+                                    <circle cx="160" cy="175" r="125" fill="#D97706"/>
+                                    <circle cx="160" cy="175" r="115" fill="#F59E0B" stroke="#92400E" stroke-width="3" stroke-dasharray="10 6"/>
+                                    <!-- Banana Leaf Liner (Daun Pisang) -->
+                                    <path d="M70 165C70 115 115 80 175 85C235 90 265 135 255 190C245 245 195 270 135 260C85 250 70 215 70 165Z" fill="#15803D"/>
+                                    <path d="M85 168C130 155 195 160 245 185" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                                    <path d="M120 125L140 160M165 115L175 162M210 130L205 168M115 215L135 168M170 225L178 172" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+
+                                    <!-- Steamed White Rice Mound -->
+                                    <path d="M90 155C90 125 115 105 142 105C169 105 192 125 192 155C192 172 90 172 90 155Z" fill="#FFFBEB"/>
+                                    <circle cx="125" cy="128" r="2.5" fill="#E5E7EB"/>
+                                    <circle cx="145" cy="120" r="2.5" fill="#E5E7EB"/>
+                                    <circle cx="158" cy="136" r="2.5" fill="#E5E7EB"/>
+
+                                    <!-- Golden Fried Chicken Drumstick (Paha Ayam Goreng Lengkuas) -->
+                                    <g transform="rotate(-18 180 185)">
+                                        <!-- Bone -->
+                                        <rect x="215" y="176" width="42" height="14" rx="7" fill="#FEF3C7"/>
+                                        <circle cx="257" cy="177" r="7" fill="#FEF3C7"/>
+                                        <circle cx="257" cy="189" r="7" fill="#FEF3C7"/>
+                                        <!-- Crispy Chicken Meat -->
+                                        <path d="M125 183C125 155 152 142 185 148C210 153 224 168 224 183C224 198 210 213 185 218C152 224 125 211 125 183Z" fill="#B45309"/>
+                                        <path d="M129 180C129 156 154 145 184 150C206 154 218 167 218 180C218 193 206 206 184 210C154 215 129 204 129 180Z" fill="#D97706"/>
+                                        <!-- Crispy Lengkuas Flakes & Highlights -->
+                                        <path d="M145 168C158 162 178 162 195 168" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
+                                        <circle cx="155" cy="185" r="4" fill="#92400E"/>
+                                        <circle cx="178" cy="192" r="5" fill="#92400E"/>
+                                        <circle cx="196" cy="178" r="3.5" fill="#FDE68A"/>
+                                        <circle cx="164" cy="176" r="3" fill="#FDE68A"/>
+                                    </g>
+
+                                    <!-- Sambal Korek Bowl (Cobek Sambal Pedas) -->
+                                    <circle cx="118" cy="212" r="30" fill="#44403C"/>
+                                    <circle cx="118" cy="212" r="24" fill="#DC2626"/>
+                                    <!-- Chili & Garlic bits in Sambal -->
+                                    <circle cx="112" cy="206" r="4" fill="#EF4444"/>
+                                    <circle cx="124" cy="215" r="5" fill="#991B1B"/>
+                                    <circle cx="115" cy="220" r="3" fill="#FEF3C7"/>
+                                    <circle cx="125" cy="204" r="2.5" fill="#F59E0B"/>
+
+                                    <!-- Fresh Cucumber & Kemangi Lalapan -->
+                                    <circle cx="215" cy="222" r="18" fill="#86EFAC" stroke="#16A34A" stroke-width="3"/>
+                                    <circle cx="215" cy="222" r="10" fill="#DCFCE7"/>
+                                    <path d="M168 235C168 225 182 222 188 232C182 242 168 242 168 235Z" fill="#22C55E"/>
+                                </svg>
+
+                                <div class="relative z-10 mt-1">
+                                    <span class="px-3 py-1 rounded-full bg-brand-red text-white text-xs font-bold uppercase tracking-wider">Best Seller</span>
+                                    <h3 class="font-display font-bold text-white text-xl mt-1.5">Ayam Goreng Lengkuas</h3>
+                                    <p class="text-amber-300 font-extrabold text-lg">Mulai Rp 18.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Top Left -->
+                        <div class="absolute -top-3 -left-2 sm:-left-6 bg-white px-4 py-3 rounded-2xl shadow-card border border-amber-100 flex items-center gap-3 z-20">
+                            <div class="w-10 h-10 rounded-xl bg-red-100 text-brand-red flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-pepper-hot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-brand-brownMuted">Sambal Dadak</p>
+                                <p class="text-sm font-extrabold text-brand-brown">Pedas Nampol!</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge Bottom Right -->
+                        <div class="absolute -bottom-3 -right-2 sm:-right-4 bg-white px-4 py-3 rounded-2xl shadow-card border border-amber-100 flex items-center gap-3 z-20">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-brand-gold flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-brand-brownMuted">Resep Rahasia</p>
+                                <p class="text-sm font-extrabold text-brand-brown">Mr. Sandyka</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KEUNGGULAN KAMI (3 KOLOM) ==================== -->
+    <section class="py-14 bg-white border-y border-amber-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-red font-bold text-sm uppercase tracking-wider">Kenapa Harus Warung Mr. Sandyka?</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-brown mt-2">Rahasia Kelezatan di Setiap Gigitan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-brand-cream/70 hover:bg-brand-cream border border-amber-200/80 rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-card">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-red text-white flex items-center justify-center text-2xl mb-6 shadow-warm">
+                        <i class="fa-solid fa-drumstick-bite"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-brown mb-3">100% Ayam Segar Pilihan</h3>
+                    <p class="text-brand-brownMuted text-sm leading-relaxed">
+                        Kami hanya menggunakan daging ayam segar harian berkualitas tinggi (bukan ayam beku lama), sehingga tekstur daging tetap juicy, empuk, dan tidak berbau.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-brand-cream/70 hover:bg-brand-cream border border-amber-200/80 rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-card">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-gold text-brand-brown flex items-center justify-center text-2xl mb-6 shadow-md">
+                        <i class="fa-solid fa-mortar-pestle"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-brown mb-3">Bumbu Rempah Rahasia Warisan</h3>
+                    <p class="text-brand-brownMuted text-sm leading-relaxed">
+                        Diungkep perlahan selama berjam-jam dengan 15 jenis rempah nusantara segar, kunyit bakar, dan lengkuas muda agar bumbu meresap sempurna hingga ke tulang.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-brand-cream/70 hover:bg-brand-cream border border-amber-200/80 rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-card">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-brown text-brand-gold flex items-center justify-center text-2xl mb-6 shadow-md">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-brand-brown mb-3">Sambal Dadak Pedas Nampol</h3>
+                    <p class="text-brand-brownMuted text-sm leading-relaxed">
+                        Diulek segar saat dipesan menggunakan cabai rawit merah pilihan, bawang putih kating, dan siraman minyak panas yang harum menggugah selera makan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. KATALOG MENU INTERAKTIF ==================== -->
+    <section id="menu" class="py-16 lg:py-24 bg-spice-pattern relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Heading -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-red-100 text-brand-red font-bold text-xs uppercase tracking-wider mb-3">
+                    Daftar Menu Spesial
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-brand-brown">
+                    Pilih Favoritmu Sekarang
+                </h2>
+                <p class="text-brand-brownMuted mt-3 text-sm sm:text-base">
+                    Klik tombol <strong>"+ Tambah ke Keranjang"</strong> untuk memilih menu, lalu kirim pesananmu langsung lewat WhatsApp!
+                </p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12" id="category-filters">
+                <button onclick="filterMenu('semua')" data-category="semua" class="filter-btn active px-5 py-2.5 rounded-2xl font-bold text-sm transition-all bg-brand-red text-white shadow-warm cursor-pointer">
+                    🍽️ Semua Menu
+                </button>
+                <button onclick="filterMenu('ayam')" data-category="ayam" class="filter-btn px-5 py-2.5 rounded-2xl font-bold text-sm transition-all bg-white text-brand-brown hover:bg-amber-100 border border-amber-200 cursor-pointer">
+                    🍗 Ayam Goreng
+                </button>
+                <button onclick="filterMenu('paket')" data-category="paket" class="filter-btn px-5 py-2.5 rounded-2xl font-bold text-sm transition-all bg-white text-brand-brown hover:bg-amber-100 border border-amber-200 cursor-pointer">
+                    🍱 Paket Komplit
+                </button>
+                <button onclick="filterMenu('sambal')" data-category="sambal" class="filter-btn px-5 py-2.5 rounded-2xl font-bold text-sm transition-all bg-white text-brand-brown hover:bg-amber-100 border border-amber-200 cursor-pointer">
+                    🌶️ Sambal & Pelengkap
+                </button>
+                <button onclick="filterMenu('minuman')" data-category="minuman" class="filter-btn px-5 py-2.5 rounded-2xl font-bold text-sm transition-all bg-white text-brand-brown hover:bg-amber-100 border border-amber-200 cursor-pointer">
+                    🥤 Minuman Segar
+                </button>
+            </div>
+
+            <!-- Menu Grid Container (Rendered via JavaScript) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+                <!-- Menu cards will be injected here dynamically -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6A. TESTIMONI PELANGGAN ==================== -->
+    <section class="py-16 bg-white border-t border-amber-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-red font-bold text-sm uppercase tracking-wider">Kata Pelanggan Setia</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-brown mt-2">Sudah Ribuan Porsi Terjual!</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-brand-cream rounded-3xl p-7 border border-amber-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-brand-gold text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-brown text-sm sm:text-base italic leading-relaxed mb-6">
+                            "Ayam Goreng Lengkuasnya juara banget! Kremesan lengkuasnya gurih melimpah, daging ayamnya empuk gak keras sama sekali. Sambal koreknya bikin nambah nasi dua kali!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-amber-200/60">
+                        <div class="w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center">RA</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-brand-brown">Rizky Pratama</h4>
+                            <p class="text-xs text-brand-brownMuted">Karyawan Swasta • Batam Center</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-brand-cream rounded-3xl p-7 border border-amber-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-brand-gold text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-brown text-sm sm:text-base italic leading-relaxed mb-6">
+                            "Sering pesan Paket Keluarga 1 Ekor Utuh buat makan siang bareng tim kantor. Porsinya gede, dapat 3 macam sambal sekaligus, dan pengantarannya selalu hangat!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-amber-200/60">
+                        <div class="w-10 h-10 rounded-full bg-brand-gold text-brand-brown font-bold flex items-center justify-center">ND</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-brand-brown">Nadia Putri</h4>
+                            <p class="text-xs text-brand-brownMuted">Pelanggan Setia • Nagoya, Batam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-brand-cream rounded-3xl p-7 border border-amber-200/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-brand-gold text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-brown text-sm sm:text-base italic leading-relaxed mb-6">
+                            "Kulit ayam krispi rempahnya wajib banget dipesan! Kriuknya tahan lama dan gak berminyak berlebihan. Es jeruk perasnya juga pakai jeruk asli."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-amber-200/60">
+                        <div class="w-10 h-10 rounded-full bg-brand-brown text-brand-gold font-bold flex items-center justify-center">AF</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-brand-brown">Arif Fadillah</h4>
+                            <p class="text-xs text-brand-brownMuted">Foodie • Tiban, Batam</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6B. LOKASI, JAM BUKA & FOOTER ==================== -->
+    <footer id="lokasi" class="bg-brand-brown text-brand-cream pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-amber-900/60">
+                
+                <!-- Brand Info -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-red flex items-center justify-center text-white">
+                            <i class="fa-solid fa-drumstick-bite text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-2xl text-white block leading-none">
+                                Warung <span class="text-brand-gold">Mr. Sandyka</span>
+                            </span>
+                            <span class="text-xs text-amber-300 tracking-wider uppercase">Ayam Goreng Rempah Asli</span>
+                        </div>
+                    </div>
+                    <p class="text-amber-100/80 text-sm leading-relaxed max-w-md">
+                        Menyajikan ayam goreng rempah nusantara berkualitas dengan cita rasa autentik yang selalu digoreng dadakan. Cocok untuk santap di tempat, pesan antar, maupun acara spesial keluarga.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#menu" class="px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-amber-400 text-brand-brown font-bold text-sm transition-colors">
+                            Pesan Online
+                        </a>
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Chat Admin</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Location & Hours -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h3 class="font-display font-bold text-lg text-brand-gold">Lokasi & Jam Operasional</h3>
+                    <ul class="space-y-3 text-sm text-amber-100/90">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-red mt-1 text-base"></i>
+                            <span>
+                                <strong>Warung Pusat Batam:</strong><br>
+                                Jl. Engku Putri No. 28, Komplek Ruko Niaga Blok B, Batam Center, Kota Batam, Kepulauan Riau 29461
+                            </span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-brand-gold text-base"></i>
+                            <span>
+                                <strong>Buka Setiap Hari:</strong> 10.00 – 22.00 WIB
+                            </span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <span>0812-3456-7890 (Layanan Pesan Antar & Reservasi)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h3 class="font-display font-bold text-lg text-brand-gold">Navigasi Cepat</h3>
+                    <ul class="space-y-2.5 text-sm text-amber-100/80">
+                        <li><a href="#beranda" class="hover:text-brand-gold transition-colors">Beranda</a></li>
+                        <li><a href="#menu" onclick="filterMenu('ayam')" class="hover:text-brand-gold transition-colors">Ayam Goreng Favorit</a></li>
+                        <li><a href="#menu" onclick="filterMenu('paket')" class="hover:text-brand-gold transition-colors">Paket Komplit & Keluarga</a></li>
+                        <li><a href="#menu" onclick="filterMenu('sambal')" class="hover:text-brand-gold transition-colors">Aneka Sambal Dadak</a></li>
+                        <li><button onclick="toggleCart(true)" class="hover:text-brand-gold transition-colors cursor-pointer">Lihat Keranjang Belanja</button></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amber-200/60">
+                <p>&copy; 2026 Warung Mr. Sandyka. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Dibuat dengan penuh selera untuk pecinta kuliner Indonesia 🇮🇩</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING CART BAR FOR MOBILE ==================== -->
+    <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 z-30 md:hidden hidden transition-all duration-300">
+        <button onclick="toggleCart(true)" class="w-full bg-brand-red text-white rounded-2xl p-4 shadow-2xl flex items-center justify-between border border-red-400/40 active:scale-98">
+            <div class="flex items-center gap-3">
+                <span id="mobile-bar-count" class="bg-brand-gold text-brand-brown font-extrabold text-xs px-2.5 py-1 rounded-lg">0 Item</span>
+                <span class="font-bold text-sm">Lihat Keranjang</span>
+            </div>
+            <span id="mobile-bar-total" class="font-extrabold text-base">Rp 0</span>
+        </button>
+    </div>
+
+    <!-- ==================== 5. SLIDE-OVER CART DRAWER ==================== -->
+    <div id="cart-drawer-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-brand-brown/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    
+    <aside id="cart-drawer" aria-label="Keranjang Belanja" class="fixed top-0 right-0 h-full w-full sm:w-[460px] bg-brand-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 bg-white border-b border-amber-200 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-brand-red flex items-center justify-center">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="font-display font-extrabold text-xl text-brand-brown">Keranjang Pesanan</h2>
+                    <p class="text-xs text-brand-brownMuted">Warung Mr. Sandyka</p>
+                </div>
+            </div>
+            <button onclick="toggleCart(false)" aria-label="Tutup Keranjang" class="w-10 h-10 rounded-xl bg-amber-100 hover:bg-amber-200 text-brand-brown flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Scrollable Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- Empty state or cart items injected by JS -->
+            </div>
+
+            <!-- Order Form (Shown when cart has items) -->
+            <form id="checkout-form" onsubmit="processWhatsAppOrder(event)" class="hidden bg-white rounded-3xl p-5 border border-amber-200/90 shadow-sm space-y-4">
+                <h3 class="font-display font-bold text-base text-brand-brown border-b border-amber-100 pb-2.5 flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-list text-brand-red"></i>
+                    <span>Detail Pemesanan</span>
+                </h3>
+
+                <!-- Nama Pemesan -->
+                <div>
+                    <label for="customer-name" class="block text-xs font-bold text-brand-brown mb-1">Nama Pemesan <span class="text-brand-red">*</span></label>
+                    <input type="text" id="customer-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream/60 border border-amber-200 focus:outline-none focus:border-brand-red text-sm font-medium">
+                </div>
+
+                <!-- Tipe Pesanan (Delivery / Dine-in) -->
+                <div>
+                    <label class="block text-xs font-bold text-brand-brown mb-1.5">Metode Layanan <span class="text-brand-red">*</span></label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="orderType" value="Delivery (Pesan Antar)" checked onchange="updateAddressLabel()" class="peer sr-only">
+                            <div class="px-3 py-2.5 rounded-xl border border-amber-200 bg-brand-cream/50 peer-checked:bg-brand-red peer-checked:text-white peer-checked:border-brand-red text-center text-xs font-bold transition-all">
+                                🛵 Delivery / Antar
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="orderType" value="Dine-in (Makan di Tempat)" onchange="updateAddressLabel()" class="peer sr-only">
+                            <div class="px-3 py-2.5 rounded-xl border border-amber-200 bg-brand-cream/50 peer-checked:bg-brand-red peer-checked:text-white peer-checked:border-brand-red text-center text-xs font-bold transition-all">
+                                🍽️ Dine-in (Meja)
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Alamat / Nomor Meja -->
+                <div>
+                    <label id="address-label" for="customer-address" class="block text-xs font-bold text-brand-brown mb-1">Alamat Pengiriman Lengkap <span class="text-brand-red">*</span></label>
+                    <textarea id="customer-address" rows="2" required placeholder="Contoh: Perum. Palm Spring Blok C2 No. 10, Batam Center" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream/60 border border-amber-200 focus:outline-none focus:border-brand-red text-sm font-medium"></textarea>
+                </div>
+
+                <!-- Catatan Tambahan -->
+                <div>
+                    <label for="customer-notes" class="block text-xs font-bold text-brand-brown mb-1">Catatan Pesanan (Opsional)</label>
+                    <input type="text" id="customer-notes" placeholder="Misal: Sambal dipisah, minta potongan paha/dada" class="w-full px-4 py-2.5 rounded-xl bg-brand-cream/60 border border-amber-200 focus:outline-none focus:border-brand-red text-sm font-medium">
+                </div>
+            </form>
+
+        </div>
+
+        <!-- Drawer Footer (Total & WhatsApp Checkout Button) -->
+        <div id="cart-footer" class="hidden p-6 bg-white border-t border-amber-200 space-y-4">
+            <div class="space-y-1.5">
+                <div class="flex justify-between text-xs text-brand-brownMuted font-medium">
+                    <span>Total Item</span>
+                    <span id="drawer-total-items">0 porsi</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-base text-brand-brown">Total Pembayaran</span>
+                    <span id="drawer-total-price" class="font-display font-extrabold text-2xl text-brand-red">Rp 0</span>
+                </div>
+            </div>
+
+            <button type="submit" form="checkout-form" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 active:scale-98 cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>Pesan via WhatsApp</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- ==================== RECEIPT SIMULATION MODAL ==================== -->
+    <div id="receipt-modal" class="fixed inset-0 bg-brand-brown/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-amber-200 text-center space-y-5 relative animate-bounce-once">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Pesanan Terkirim</span>
+                <h3 class="font-display font-extrabold text-2xl text-brand-brown mt-1">Terima Kasih, <span id="receipt-name">Pelanggan</span>!</h3>
+                <p class="text-xs text-brand-brownMuted mt-1">Rincian pesananmu telah disiapkan dan diarahkan ke WhatsApp Warung Mr. Sandyka.</p>
+            </div>
+
+            <!-- Simulated Receipt Paper -->
+            <div class="bg-brand-cream rounded-2xl p-4 text-left border border-dashed border-amber-400 space-y-2.5 text-xs">
+                <div class="flex justify-between font-bold text-brand-brown border-b border-amber-200 pb-2">
+                    <span>STRUK PESANAN</span>
+                    <span id="receipt-time">12:00 WIB</span>
+                </div>
+                <p><strong>Layanan:</strong> <span id="receipt-type">-</span></p>
+                <p><strong>Alamat/Meja:</strong> <span id="receipt-address">-</span></p>
+                <div id="receipt-items-list" class="border-t border-amber-200 pt-2 space-y-1 text-brand-brownMuted">
+                    <!-- Items listed here -->
+                </div>
+                <div class="border-t border-amber-200 pt-2 flex justify-between font-extrabold text-sm text-brand-red">
+                    <span>TOTAL BAYAR</span>
+                    <span id="receipt-total">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <a id="receipt-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Buka WhatsApp Lagi</span>
+                </a>
+                <button onclick="closeReceiptModal()" class="py-3 px-5 rounded-xl bg-amber-100 hover:bg-amber-200 text-brand-brown font-bold text-sm cursor-pointer">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 bg-brand-brown text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-amber-500/30 flex items-center gap-3 transition-all duration-300 toast-enter pointer-events-none">
+        <div class="w-8 h-8 rounded-full bg-brand-gold text-brand-brown flex items-center justify-center font-bold text-sm">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p class="text-xs font-bold text-brand-gold">Berhasil Ditambahkan!</p>
+            <p id="toast-message" class="text-sm font-semibold">Ayam Goreng Lengkuas masuk keranjang</p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. DATA KATALOG MENU WARUNG MR. SANDYKA
+        const menuItems = [
+            {
+                id: 'ayam-lengkuas',
+                name: 'Ayam Goreng Lengkuas Spesial',
+                category: 'ayam',
+                categoryLabel: 'Ayam Goreng',
+                price: 18000,
+                badge: 'Terlaris 🔥',
+                description: 'Potongan ayam pilihan diungkep rempah lengkuas melimpah, digoreng garing keemasan dengan serundeng lengkuas gurih.',
+                iconType: 'drumstick',
+                accentBg: 'from-amber-500 to-orange-600'
+            },
+            {
+                id: 'ayam-serundeng',
+                name: 'Ayam Goreng Serundeng Kelapa',
+                category: 'ayam',
+                categoryLabel: 'Ayam Goreng',
+                price: 19000,
+                badge: 'Favorit',
+                description: 'Ayam goreng rempah manis gurih dengan taburan serundeng kelapa sangrai yang harum dan renyah saat disantap.',
+                iconType: 'chicken-gold',
+                accentBg: 'from-yellow-500 to-amber-600'
+            },
+            {
+                id: 'ayam-penyet',
+                name: 'Ayam Penyet Sambal Korek',
+                category: 'ayam',
+                categoryLabel: 'Ayam Goreng',
+                price: 20000,
+                badge: 'Pedas Mantap',
+                description: 'Ayam goreng empuk yang dipenyet langsung di atas cobek bersama sambal korek bawang segar siram minyak panas.',
+                iconType: 'penyet',
+                accentBg: 'from-red-600 to-rose-700'
+            },
+            {
+                id: 'paket-komplit',
+                name: 'Paket Komplit Mr. Sandyka',
+                category: 'paket',
+                categoryLabel: 'Paket Komplit',
+                price: 28000,
+                badge: 'Paling Hemat',
+                description: '1 Ayam Goreng Rempah + Nasi Putih Pulen + Tahu & Tempe Goreng + Lalapan Segar + Sambal + Es Teh Manis.',
+                iconType: 'platter',
+                accentBg: 'from-brand-red to-amber-600'
+            },
+            {
+                id: 'paket-keluarga',
+                name: 'Paket Keluarga 1 Ekor Utuh',
+                category: 'paket',
+                categoryLabel: 'Paket Komplit',
+                price: 85000,
+                badge: 'Rame-Rame',
+                description: '1 Ekor Ayam Goreng Utuh (potong 4/8) + 4 Porsi Nasi Hangat + 3 Jenis Sambal (Bawang, Ijo, Terasi) + Lalapan.',
+                iconType: 'family',
+                accentBg: 'from-amber-600 to-red-700'
+            },
+            {
+                id: 'sambal-trio',
+                name: 'Sambal Bawang / Ijo / Terasi',
+                category: 'sambal',
+                categoryLabel: 'Sambal & Pelengkap',
+                price: 5000,
+                badge: 'Ulek Dadakan',
+                description: 'Ekstra sambal ulek segar khas Warung Mr. Sandyka. Tulis pilihan varian (Bawang / Ijo / Terasi) di catatan!',
+                iconType: 'sambal',
+                accentBg: 'from-red-500 to-red-700'
+            },
+            {
+                id: 'kulit-krispi',
+                name: 'Kulit Ayam Krispi Rempah',
+                category: 'sambal',
+                categoryLabel: 'Sambal & Pelengkap',
+                price: 12000,
+                badge: 'Super Kriuk',
+                description: 'Kulit ayam pilihan dimarinasi bumbu rempah rahasia dan digoreng ekstra renyah. Cocok untuk lauk tambahan atau camilan.',
+                iconType: 'crispy',
+                accentBg: 'from-amber-400 to-orange-500'
+            },
+            {
+                id: 'es-teh-jumbo',
+                name: 'Es Teh Manis Jumbo',
+                category: 'minuman',
+                categoryLabel: 'Minuman',
+                price: 6000,
+                badge: 'Segar',
+                description: 'Teh melati seduh asli dengan gula murni disajikan dingin dalam gelas ukuran jumbo untuk meredakan pedas.',
+                iconType: 'iced-tea',
+                accentBg: 'from-amber-700 to-yellow-800'
+            },
+            {
+                id: 'es-jeruk-peras',
+                name: 'Es Jeruk Peras Murni',
+                category: 'minuman',
+                categoryLabel: 'Minuman',
+                price: 8000,
+                badge: 'Vitamin C',
+                description: 'Perasan jeruk pontianak segar pilihan dengan perpaduan rasa manis asam yang menyegarkan tenggorokan.',
+                iconType: 'orange-juice',
+                accentBg: 'from-orange-400 to-amber-500'
+            }
+        ];
+
+        // 2. STATE KERANJANG BELANJA
+        let cart = [];
+        let activeCategory = 'semua';
+
+        // Format Angka ke Rupiah (Rp)
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        // Generate Custom SVG Food Illustration per Menu Item (No broken external images!)
+        function getMenuIllustrationSVG(type) {
+            const svgs = {
+                'drumstick': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="50" fill="#FFFBEB" fill-opacity="0.2"/>
+                    <g transform="rotate(-25 60 60)">
+                        <rect x="75" y="54" width="24" height="10" rx="5" fill="#FEF3C7"/>
+                        <circle cx="99" cy="54" r="5" fill="#FEF3C7"/><circle cx="99" cy="64" r="5" fill="#FEF3C7"/>
+                        <path d="M22 59C22 42 40 34 62 38C76 41 84 50 84 59C84 68 76 77 62 80C40 84 22 76 22 59Z" fill="#92400E"/>
+                        <path d="M25 57C25 43 41 36 61 40C73 42 80 50 80 57C80 64 73 72 61 74C41 78 25 71 25 57Z" fill="#F59E0B"/>
+                        <path d="M36 50C46 46 58 46 68 50" stroke="#FEF3C7" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="48" cy="62" r="3" fill="#78350F"/><circle cx="63" cy="58" r="2.5" fill="#FEF3C7"/>
+                    </g>
+                </svg>`,
+                'chicken-gold': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="50" fill="#FFFBEB" fill-opacity="0.2"/>
+                    <path d="M30 68C30 48 46 36 66 38C84 40 94 54 90 70C86 84 68 88 50 84C36 81 30 76 30 68Z" fill="#B45309"/>
+                    <path d="M34 65C34 48 48 39 65 41C80 43 88 54 85 67C82 78 66 82 51 79C39 76 34 72 34 65Z" fill="#FBBF24"/>
+                    <circle cx="48" cy="54" r="3" fill="#FFFBEB"/><circle cx="62" cy="50" r="2.5" fill="#FFFBEB"/><circle cx="72" cy="62" r="3" fill="#FFFBEB"/><circle cx="54" cy="68" r="2.5" fill="#92400E"/>
+                </svg>`,
+                'penyet': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <ellipse cx="60" cy="70" rx="44" ry="26" fill="#292524"/>
+                    <ellipse cx="60" cy="66" rx="38" ry="20" fill="#44403C"/>
+                    <path d="M40 62C40 50 54 44 70 48C82 51 86 60 80 68C74 75 52 75 40 62Z" fill="#D97706"/>
+                    <circle cx="55" cy="66" r="14" fill="#DC2626"/>
+                    <circle cx="52" cy="63" r="3" fill="#FEF3C7"/><circle cx="60" cy="68" r="3.5" fill="#991B1B"/>
+                </svg>`,
+                'platter': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="62" r="46" fill="#15803D" stroke="#FDE68A" stroke-width="3"/>
+                    <path d="M32 58C32 45 42 38 54 38C66 38 74 45 74 58Z" fill="#FFFBEB"/>
+                    <ellipse cx="70" cy="68" rx="20" ry="13" transform="rotate(-15 70 68)" fill="#F59E0B"/>
+                    <rect x="34" y="65" width="16" height="12" rx="3" fill="#FBBF24"/>
+                    <circle cx="56" cy="80" r="9" fill="#DC2626"/>
+                </svg>`,
+                'family': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <ellipse cx="60" cy="64" rx="48" ry="34" fill="#D97706" stroke="#FEF3C7" stroke-width="2.5"/>
+                    <ellipse cx="60" cy="62" rx="42" ry="28" fill="#166534"/>
+                    <ellipse cx="52" cy="56" rx="18" ry="11" fill="#F59E0B"/>
+                    <ellipse cx="72" cy="62" rx="17" ry="11" fill="#D97706"/>
+                    <ellipse cx="56" cy="70" rx="18" ry="10" fill="#FBBF24"/>
+                    <circle cx="34" cy="72" r="6" fill="#DC2626"/><circle cx="46" cy="78" r="6" fill="#16A34A"/><circle cx="82" cy="74" r="6" fill="#B91C1C"/>
+                </svg>`,
+                'sambal': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="62" r="40" fill="#292524"/>
+                    <circle cx="60" cy="62" r="32" fill="#DC2626"/>
+                    <circle cx="50" cy="55" r="5" fill="#EF4444"/><circle cx="68" cy="66" r="6" fill="#991B1B"/>
+                    <circle cx="65" cy="52" r="3.5" fill="#FEF3C7"/><circle cx="52" cy="70" r="4" fill="#F59E0B"/>
+                </svg>`,
+                'crispy': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <path d="M28 74C28 56 44 42 60 42C76 42 92 56 92 74H28Z" fill="#FFFBEB"/>
+                    <path d="M36 62C38 48 52 44 62 48C72 44 84 50 84 62Z" fill="#F59E0B"/>
+                    <circle cx="48" cy="55" r="7" fill="#D97706"/><circle cx="62" cy="51" r="8" fill="#FBBF24"/><circle cx="73" cy="57" r="6" fill="#B45309"/>
+                </svg>`,
+                'iced-tea': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <path d="M40 34H80L74 92H46L40 34Z" fill="#FFFBEB" fill-opacity="0.35" stroke="#FFFBEB" stroke-width="2.5"/>
+                    <path d="M42 46H78L73 90H47L42 46Z" fill="#92400E"/>
+                    <rect x="48" y="50" width="10" height="10" rx="2" fill="#FEF3C7" fill-opacity="0.7"/>
+                    <rect x="61" y="54" width="10" height="10" rx="2" fill="#FEF3C7" fill-opacity="0.7"/>
+                    <path d="M64 46L76 22" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+                'orange-juice': `<svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                    <path d="M40 34H80L74 92H46L40 34Z" fill="#FFFBEB" fill-opacity="0.35" stroke="#FFFBEB" stroke-width="2.5"/>
+                    <path d="M42 46H78L73 90H47L42 46Z" fill="#F59E0B"/>
+                    <circle cx="78" cy="36" r="12" fill="#FB923C" stroke="#FFFBEB" stroke-width="2"/>
+                    <path d="M56 46L46 22" stroke="#22C55E" stroke-width="4" stroke-linecap="round"/>
+                </svg>`
+            };
+            return svgs[type] || svgs['drumstick'];
+        }
+
+        // 3. RENDER MENU CARDS
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = activeCategory === 'semua' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === activeCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const inCart = cart.find(c => c.id === item.id);
+                const qtyBadge = inCart 
+                    ? `<span class="bg-brand-brown text-brand-gold text-xs font-extrabold px-2.5 py-1 rounded-full">${inCart.qty}x di keranjang</span>` 
+                    : '';
+
+                return `
+                    <article class="bg-white rounded-3xl border border-amber-200/80 overflow-hidden shadow-card hover:shadow-warm transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+                        <div>
+                            <!-- Top Illustration Header -->
+                            <div class="relative h-44 bg-gradient-to-br ${item.accentBg} p-4 flex items-center justify-center overflow-hidden">
+                                <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px]"></div>
+                                <div class="transform group-hover:scale-110 transition-transform duration-300">
+                                    ${getMenuIllustrationSVG(item.iconType)}
+                                </div>
+                                <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-xs text-brand-brown font-extrabold text-[11px] px-3 py-1 rounded-full shadow-sm">
+                                    ${item.badge}
+                                </span>
+                                <span class="absolute bottom-3 right-3.5 bg-brand-brown/80 text-amber-200 text-[10px] font-bold px-2.5 py-0.5 rounded-lg">
+                                    ${item.categoryLabel}
+                                </span>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div class="p-5 pb-3">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <h3 class="font-display font-bold text-lg text-brand-brown leading-snug group-hover:text-brand-red transition-colors">
+                                        ${item.name}
+                                    </h3>
+                                </div>
+                                <p class="text-xs text-brand-brownMuted leading-relaxed line-clamp-3">
+                                    ${item.description}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer: Price & Add Button -->
+                        <div class="p-5 pt-3 border-t border-amber-100/80 mt-2 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-brand-brownMuted block">Harga</span>
+                                    <span class="font-display font-extrabold text-xl text-brand-red">${formatRupiah(item.price)}</span>
+                                </div>
+                                ${qtyBadge}
+                            </div>
+
+                            <button onclick="addToCart('${item.id}')" class="w-full py-3 px-4 rounded-2xl bg-brand-cream hover:bg-brand-red text-brand-red hover:text-white border-2 border-brand-red font-bold text-sm transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Tambah ke Keranjang</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Filter Category Function
+        function filterMenu(category) {
+            activeCategory = category;
+            
+            // Update active styling on filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-2xl font-bold text-sm transition-all bg-brand-red text-white shadow-warm cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-2xl font-bold text-sm transition-all bg-white text-brand-brown hover:bg-amber-100 border border-amber-200 cursor-pointer';
+                }
+            });
+
+            renderMenu();
+        }
+
+        // 4. CART FUNCTIONS (ADD, UPDATE QTY, REMOVE, RENDER)
+        function addToCart(itemId) {
+            const product = menuItems.find(m => m.id === itemId);
+            if (!product) return;
+
+            const existingItem = cart.find(c => c.id === itemId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            renderMenu();
+            showToast(`${product.name} (+1)`);
+        }
+
+        function updateItemQty(itemId, delta) {
+            const index = cart.findIndex(c => c.id === itemId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCartUI();
+            renderMenu();
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(c => c.id !== itemId);
+            updateCartUI();
+            renderMenu();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Update Navbar Badge
+            const badge = document.getElementById('cart-badge');
+            badge.textContent = totalItems;
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+
+            // Update Mobile Floating Bar
+            const mobileBar = document.getElementById('floating-cart-bar');
+            if (totalItems > 0) {
+                mobileBar.classList.remove('hidden');
+                document.getElementById('mobile-bar-count').textContent = `${totalItems} Item`;
+                document.getElementById('mobile-bar-total').textContent = formatRupiah(totalPrice);
+            } else {
+                mobileBar.classList.add('hidden');
+            }
+
+            // Render Drawer Items
+            const container = document.getElementById('cart-items-container');
+            const checkoutForm = document.getElementById('checkout-form');
+            const cartFooter = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4 bg-white rounded-3xl border border-amber-200/70">
+                        <div class="w-20 h-20 rounded-full bg-amber-100 text-brand-gold flex items-center justify-center text-3xl mx-auto mb-4">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-brand-brown">Keranjang Masih Kosong</h3>
+                        <p class="text-xs text-brand-brownMuted mt-1 mb-5">Yuk pilih ayam goreng rempah dan sambal favoritmu terlebih dahulu!</p>
+                        <button onclick="toggleCart(false)" class="px-6 py-2.5 rounded-xl bg-brand-red text-white font-bold text-sm cursor-pointer">
+                            Pilih Menu Sekarang
+                        </button>
+                    </div>
+                `;
+                checkoutForm.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-xs flex items-center justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-brand-brown truncate">${item.name}</h4>
+                            <p class="text-xs font-extrabold text-brand-red mt-0.5">${formatRupiah(item.price)} <span class="text-brand-brownMuted font-normal">x ${item.qty}</span></p>
+                            <p class="text-xs font-bold text-brand-brown mt-1">Subtotal: ${formatRupiah(item.price * item.qty)}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center bg-brand-cream border border-amber-200 rounded-xl p-1">
+                                <button onclick="updateItemQty('${item.id}', -1)" aria-label="Kurangi jumlah" class="w-7 h-7 rounded-lg hover:bg-amber-200 text-brand-brown font-bold text-xs flex items-center justify-center cursor-pointer">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="w-7 text-center font-extrabold text-xs text-brand-brown">${item.qty}</span>
+                                <button onclick="updateItemQty('${item.id}', 1)" aria-label="Tambah jumlah" class="w-7 h-7 rounded-lg hover:bg-amber-200 text-brand-brown font-bold text-xs flex items-center justify-center cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                            <button onclick="removeFromCart('${item.id}')" aria-label="Hapus item" class="w-8 h-8 rounded-xl bg-red-50 hover:bg-red-100 text-brand-red flex items-center justify-center text-xs transition-colors cursor-pointer">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                checkoutForm.classList.remove('hidden');
+                cartFooter.classList.remove('hidden');
+                document.getElementById('drawer-total-items').textContent = `${totalItems} porsi`;
+                document.getElementById('drawer-total-price').textContent = formatRupiah(totalPrice);
+            }
+        }
+
+        // Toggle Cart Drawer Open/Close
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-drawer-overlay');
+            const drawer = document.getElementById('cart-drawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Update Form Label Based on Delivery vs Dine-in
+        function updateAddressLabel() {
+            const selected = document.querySelector('input[name="orderType"]:checked').value;
+            const label = document.getElementById('address-label');
+            const input = document.getElementById('customer-address');
+
+            if (selected.includes('Dine-in')) {
+                label.innerHTML = 'Nomor Meja <span class="text-brand-red">*</span>';
+                input.placeholder = 'Contoh: Meja No. 05 (Lantai 1)';
+            } else {
+                label.innerHTML = 'Alamat Pengiriman Lengkap <span class="text-brand-red">*</span>';
+                input.placeholder = 'Contoh: Perum. Palm Spring Blok C2 No. 10, Batam Center';
+            }
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('toast-enter');
+            toast.classList.add('toast-active');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('toast-active');
+                toast.classList.add('toast-enter');
+            }, 2600);
+        }
+
+        // 5. PROSES PESANAN WHATSAPP & SIMULASI STRUK
+        function processWhatsAppOrder(event) {
+            event.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('customer-name').value.trim();
+            const orderType = document.querySelector('input[name="orderType"]:checked').value;
+            const address = document.getElementById('customer-address').value.trim();
+            const notes = document.getElementById('customer-notes').value.trim() || '-';
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Format Pesan WhatsApp
+            let itemLines = cart.map((item, idx) => 
+                `${idx + 1}. ${item.name} (${item.qty}x) = ${formatRupiah(item.price * item.qty)}`
+            ).join('\n');
+
+            const waMessage = 
+`Halo *Warung Mr. Sandyka*! Saya ingin memesan:
+
+*Nama:* ${name}
+*Layanan:* ${orderType}
+*Alamat / Meja:* ${address}
+*Catatan:* ${notes}
+
+*Daftar Pesanan:*
+${itemLines}
+
+*Total Pembayaran: ${formatRupiah(totalPrice)}*
+
+Mohon segera diproses ya, terima kasih! 🙏🍗`;
+
+            // Nomor WhatsApp Warung (Contoh format internasional Indonesia)
+            const phoneNumber = '6281234567890';
+            const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(waMessage)}`;
+
+            // Tampilkan Modal Simulasi Struk Sukses
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+            document.getElementById('receipt-name').textContent = name;
+            document.getElementById('receipt-time').textContent = timeStr;
+            document.getElementById('receipt-type').textContent = orderType;
+            document.getElementById('receipt-address').textContent = address;
+            document.getElementById('receipt-total').textContent = formatRupiah(totalPrice);
+            document.getElementById('receipt-wa-link').href = waUrl;
+
+            document.getElementById('receipt-items-list').innerHTML = cart.map(item => `
+                <div class="flex justify-between">
+                    <span>${item.qty}x ${item.name}</span>
+                    <span class="font-semibold text-brand-brown">${formatRupiah(item.price * item.qty)}</span>
+                </div>
+            `).join('');
+
+            // Tutup Drawer & Buka Modal Struk
+            toggleCart(false);
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Buka WhatsApp di tab baru secara otomatis
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+            // Reset Keranjang setelah pesanan dibuat
+            cart = [];
+            updateCartUI();
+            renderMenu();
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize Page on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
